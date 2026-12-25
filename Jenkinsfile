@@ -1,20 +1,36 @@
-node{
-    def PYTHON="C:\\Users\\BRANDED PC\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+pipeline{
+    agent any
 
-    try{
+    triggers{
+        cron('*/2****')
+    }
+    environment{
+        PYTHON='C:\\Users\\BRANDED PC\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
+    }
+
+    stages{
         stage('Checkout'){
-            checkout scm
+            steps{
+                checkout scm
+            }
         }
-        stage('Extract data'){
-            bat '"%PYTHON%" extract.py'
+        stage("setup python"){
+            steps{
+                bat '"%PYTHON%" --version'
+            }
+        }
+        stage("Extract"){
+            steps{
+                bat '"%PYTHON%" extract.py'
+            }
         }
     }
-
-    catch(err){
-        echo "Pipeline failed:${err}"
-        currentBuild.result='Failure'
-    }
-    finally{
-        echo 'Pipelin completed'
+    post{
+        success{
+            echo "Pipeline Completed"
+        }
+        failure{
+            echo "Pipeline Failed"
+        }
     }
 }
