@@ -2,7 +2,7 @@ pipeline{
     agent any
 
     triggers{
-        cron('*/2****')
+        cron('*/2 * * * *')
     }
     environment{
         PYTHON='C:\\Users\\BRANDED PC\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
